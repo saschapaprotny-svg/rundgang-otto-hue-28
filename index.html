@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Otto-Hue-Straße 28 – Rundgang V4</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="360-Grad-Rundgang durch eine leere Altbauwohnung mit zwölf Fotopunkten. Man schaut sich in Panoramen um, springt über Bodenmarken oder den Grundriss von Raum zu Raum und öffnet markierte Auffälligkeiten. Daneben Flächen je Raum und markierte Auffälligkeiten, dazu ein drehbares 3D-Dollhouse.">
+<style>
+/* VOICE sachlich, Gutachter-Notizbuch
+   IDEA Bauaufnahme: Foto vorn, Plan daneben, Befundmarken wie Klebepunkte
+   PICTURE das Panorama selbst, Plan mit Blickkegel
+   COLOUR weiß, schwarz, Betongrau, Signalgelb nur für den aktuellen Standort; Befunde rot/orange/grau
+   TYPE Hanken Grotesk; LAYOUT Panorama groß, Planspalte rechts, unter 900px gestapelt */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#eee);--mut:light-dark(#666,#a9a9a4);--pl:light-dark(#d8d8d4,#34342f);--wall:light-dark(#222,#cfcfca);--acc:#ffe600;--crit:#d7263d;--warn:#e98a15;--ok:#2a9d5c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+</head><body>
+<style>
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;padding:14px max(2vw,14px) 10px}
+.top h1{font-size:clamp(22px,3vw,32px);line-height:1.05;margin:0;font-weight:700}
+.top p{margin:0;color:var(--mut);font-size:14px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:0;border-top:1px solid var(--pl)}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+#pano{position:relative;height:min(78vh,760px);min-height:360px;background:#111;touch-action:none;cursor:grab}
+#pano canvas{display:block;width:100%;height:100%}
+#lbl{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.6);color:#fff;padding:6px 10px;border-radius:4px;font-size:14px;pointer-events:none}
+#load{position:absolute;right:12px;top:12px;background:rgba(0,0,0,.6);color:#fff;padding:6px 10px;border-radius:4px;font-size:13px;display:none}
+.hs{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer}
+.ring{width:46px;height:46px;border-radius:50%;border:3px solid rgba(255,255,255,.9);background:rgba(255,255,255,.18);box-shadow:0 0 0 2px rgba(0,0,0,.35)}
+.ring span{display:block;text-align:center;line-height:40px;color:#fff;font-weight:700;font-size:13px;text-shadow:0 1px 2px #000}
+.pin{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.6);color:#fff;font:700 14px/22px sans-serif;text-align:center}
+.pin.crit{background:var(--crit)}.pin.warn{background:var(--warn)}.pin.mute{background:#777}.pin.ok{background:var(--ok)}
+#tip{position:absolute;max-width:300px;background:var(--bg);color:var(--ink);padding:10px 12px;border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,.4);font-size:14px;display:none;z-index:5}
+#tip b{display:block;margin-bottom:2px}
+.tabs{display:flex;gap:8px;padding:0 max(2vw,14px) 10px}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#dhw iframe{width:100%;height:min(78vh,760px);min-height:360px;border:0;display:block}
+.side{padding:14px 16px;border-left:1px solid var(--pl)}
+@media(max-width:900px){.side{border-left:0}}
+.side h2{font-size:17px;margin:4px 0 8px}
+#plan{width:100%;display:block}
+#plan .room{fill:var(--bg);stroke:none;cursor:pointer}
+#plan .room:hover{fill:light-dark(#fffbd6,#3a3820)}
+#plan text{font-family:inherit;fill:var(--ink);pointer-events:none}
+.legend{font-size:13px;color:var(--mut);margin:6px 0 12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{padding:5px 4px;border-bottom:1px solid var(--pl);text-align:left}
+td.n,th.n{text-align:right;white-space:nowrap}
+.flist{list-style:none;padding:0;margin:0}
+.flist li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--pl);cursor:pointer;font-size:14px}
+.flist li .pin{flex:none}
+.note{font-size:12px;color:var(--mut);margin-top:10px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+button{font:inherit;font-size:14px;min-height:40px;padding:6px 12px;border:1px solid var(--pl);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+<div class="top"><h1>Otto-Hue-Straße 28, Herne – Rundgang V4</h1>
+<p>Scan 10.12.2026 · 12 Fotopunkte · Raumhöhe 2,94 m · Bodenfläche gesamt ca. 64 m² · Bearbeitung Sascha Paprotny, 11.12.2026</p></div>
+<div class="tabs"><button id="t1" aria-pressed="true">360°-Rundgang</button><button id="t2" aria-pressed="false">3D-Dollhouse</button></div>
+<div class="wrap">
+<div class="mainv"><div id="pano"><div id="lbl">lädt …</div><div id="load"></div><div id="tip"></div></div><div id="dhw" hidden></div></div>
+<div class="side">
+<div class="legend">Ziehen im Bild zum Umsehen, Ringe am Boden zum Weitergehen, farbige Punkte öffnen Auffälligkeiten</div>
+
+<h2>Flächen (Bodenfläche, gemessen)</h2>
+<table><thead><tr><th>Raum</th><th class="n">ca. Maße</th><th class="n">m²</th></tr></thead><tbody id="tb"></tbody></table>
+<div class="note">Bodenfläche aus der dichten Punktwolke (Schnitt über Türhöhe), ±0,2 m² je Raum. Bodenfläche ist nicht Wohnfläche nach WoFlV. </div>
+<h2 style="margin-top:18px">Auffälligkeiten</h2>
+<ul class="flist" id="fl"></ul>
+</div></div>
+<script src="three.min.js"></script>
+<script>
+{
+let D,cur=1,lon=180,lat=-5,fov=80,tex={},mesh,ren,cam,scene,hs=[];
+const el=document.getElementById('pano'),lbl=document.getElementById('lbl'),tip=document.getElementById('tip'),ld=document.getElementById('load');
+const dirUV=(u,v)=>{const p=2*Math.PI*u,t=Math.PI*v;return new THREE.Vector3(Math.cos(p)*Math.sin(t),Math.cos(t),Math.sin(p)*Math.sin(t))};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function init(){
+  ren=new THREE.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(2,devicePixelRatio));el.prepend(ren.domElement);
+  scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(fov,1,0.1,100);
+  const g=new THREE.SphereGeometry(10,96,64);g.scale(-1,1,1);
+  mesh=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x222222}));scene.add(mesh);
+  new ResizeObserver(size).observe(el);size();
+  let drag=null;
+  el.addEventListener('pointerdown',e=>{if(e.target.closest('.hs'))return;drag={x:e.clientX,y:e.clientY,lon,lat,m:0};el.setPointerCapture(e.pointerId);el.style.cursor='grabbing';tip.style.display='none'});
+  el.addEventListener('pointermove',e=>{if(!drag)return;const k=fov/el.clientHeight;lon=drag.lon-(e.clientX-drag.x)*k;lat=Math.max(-85,Math.min(85,drag.lat+(e.clientY-drag.y)*k));drag.m=1});
+  el.addEventListener('pointerup',()=>{drag=null;el.style.cursor='grab'});
+  el.addEventListener('wheel',e=>{e.preventDefault();fov=Math.max(35,Math.min(100,fov+e.deltaY*0.04));cam.fov=fov;cam.updateProjectionMatrix()},{passive:false});
+  addEventListener('keydown',e=>{if(e.key==='ArrowLeft')lon-=5;if(e.key==='ArrowRight')lon+=5});
+  loop();
+}
+function size(){if(!el.clientWidth)return;const w=el.clientWidth,h=el.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+function load(n){
+  if(tex[n])return Promise.resolve(tex[n]);
+  ld.style.display='block';ld.textContent='Panorama '+n+' lädt …';
+  return new Promise(r=>new THREE.TextureLoader().load('panos/scan_'+String(n).padStart(2,'0')+'.jpg',t=>{t.colorSpace=THREE.SRGBColorSpace||t.colorSpace;t.anisotropy=4;tex[n]=t;ld.style.display='none';r(t)}));
+}
+async function go(n){
+  const t=await load(n);cur=n;mesh.material.dispose();mesh.material=new THREE.MeshBasicMaterial({map:t});
+  const s=D.scans[n-1];lbl.textContent='Punkt '+n+' · '+s.raum;
+  hs.forEach(h=>h.el.remove());hs=[];
+  for(const m of s.nb){const b=D.scans[m-1];const dx=b.x-s.x,dy=b.y-s.y,dist=Math.hypot(dx,dy);
+    const th=Math.atan2(-dx,-dy)*180/Math.PI;const u=((0.5+th/360)%1+1)%1,v=0.5+Math.atan(s.h/dist)/Math.PI;
+    const d=document.createElement('div');d.className='hs ring';d.innerHTML='<span>'+m+'</span>';d.title='zu Punkt '+m+' ('+b.raum+')';d.onclick=()=>go(m);el.appendChild(d);hs.push({el:d,v3:dirUV(u,v)})}
+  D.pins.forEach((p,i)=>{if(p.s!==n)return;const d=document.createElement('div');d.className='hs pin '+p.k;d.textContent=i+1;
+    d.onclick=e=>{e.stopPropagation();tip.innerHTML='<b>'+esc(p.t)+'</b>'+esc(p.d);tip.style.display='block';const r=el.getBoundingClientRect(),q=d.getBoundingClientRect();tip.style.left=Math.min(r.width-310,Math.max(4,q.left-r.left+16))+'px';tip.style.top=Math.min(r.height-150,q.top-r.top+16)+'px'};
+    el.appendChild(d);hs.push({el:d,v3:dirUV(p.u,p.v)})});
+  s.nb.forEach(m=>load(m));
+}
+function look(){const p=THREE.MathUtils.degToRad(lon),t=THREE.MathUtils.degToRad(90-lat);return new THREE.Vector3(Math.cos(p)*Math.sin(t),Math.cos(t),Math.sin(p)*Math.sin(t))}
+function loop(){requestAnimationFrame(loop);cam.lookAt(look());ren.render(scene,cam);
+  const w=el.clientWidth,h=el.clientHeight;
+  for(const o of hs){const v=o.v3.clone().multiplyScalar(5).project(cam);const vis=v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1;o.el.style.display=vis?'block':'none';if(vis){o.el.style.left=((v.x+1)/2*w)+'px';o.el.style.top=((1-v.y)/2*h)+'px'}}
+  cone();}
+/* Plan */
+let PB,sx,sy;
+function plan(){
+  const sv=document.getElementById('plan');const xs=D.hull.map(p=>p[0]),ys=D.hull.map(p=>p[1]);
+  const x0=Math.min(...xs)-0.6,x1=Math.max(...xs)+0.6,y0=Math.min(...ys)-0.6,y1=Math.max(...ys)+0.6;
+  PB={x0,y1};sx=x=>(x-x0)*10;sy=y=>(y1-y)*10;const W=(x1-x0)*10,H=(y1-y0)*10;sv.setAttribute('viewBox','0 0 '+W+' '+H);
+  const pts=a=>a.map(p=>sx(p[0]).toFixed(1)+','+sy(p[1]).toFixed(1)).join(' ');
+  let o='<polygon points="'+pts(D.hull)+'" fill="var(--wall)"/>';
+  D.rooms.forEach((r,i)=>{o+='<polygon class="room" data-r="'+i+'" points="'+pts(r.poly)+'"/>'});
+  for(const d of D.doors){const hw=d.w/2*10,t=4.5;o+=d.o==='v'?'<rect x="'+(sx(d.x)-t)+'" y="'+(sy(d.y)-hw)+'" width="'+2*t+'" height="'+2*hw+'" fill="var(--bg)"/>':'<rect x="'+(sx(d.x)-hw)+'" y="'+(sy(d.y)-t)+'" width="'+2*hw+'" height="'+2*t+'" fill="var(--bg)"/>';
+    if(d.main)o+='<text x="'+sx(d.x)+'" y="'+(sy(d.y)-6)+'" font-size="4.2" text-anchor="middle">Eingang ▾</text>'}
+  for(const f of D.wins){const hw=f.w/2*10,c=f.innen?'var(--warn)':'#5aa9e6';o+=f.o==='h'?'<rect x="'+(sx(f.x)-hw)+'" y="'+(sy(f.y)-1.4)+'" width="'+2*hw+'" height="2.8" fill="'+c+'"/>':'<rect x="'+(sx(f.x)-1.4)+'" y="'+(sy(f.y)-hw)+'" width="2.8" height="'+2*hw+'" fill="'+c+'"/>'}
+  D.rooms.forEach(r=>{const cx=r.lab[0],cy=r.lab[1];const big=r.flaeche>5,tiny=r.flaeche<3;
+    o+='<text x="'+sx(cx)+'" y="'+(sy(cy)-(big?2:1))+'" font-size="'+(big?5.2:tiny?2.7:3.6)+'" font-weight="700" text-anchor="middle">'+esc(r.name)+'</text><text x="'+sx(cx)+'" y="'+(sy(cy)+(big?5:3))+'" font-size="'+(big?4.4:tiny?2.5:3.2)+'" text-anchor="middle">'+r.flaeche.toFixed(1).replace('.',',')+' m²</text>'});
+  o+='<path id="cone" fill="var(--acc)" fill-opacity=".55" stroke="#000" stroke-width=".4"/>';
+  D.scans.forEach(s=>{o+='<circle cx="'+sx(s.x)+'" cy="'+sy(s.y)+'" r="'+(s.n===cur?3.2:2.3)+'" fill="'+(s.n===cur?'var(--acc)':'#555')+'" stroke="#000" stroke-width=".5" style="cursor:pointer" data-s="'+s.n+'"/>'});
+  sv.innerHTML=o;
+  sv.querySelectorAll('[data-s]').forEach(c=>c.onclick=()=>go(+c.dataset.s));
+  sv.querySelectorAll('.room').forEach(p=>p.onclick=()=>{const r=D.rooms[+p.dataset.r];const s=D.scans.find(s=>s.raum===r.name);if(s)go(s.n)});
+}
+function cone(){const c=document.getElementById('cone');if(!c||!D)return;const s=D.scans[cur-1];const u=((lon/360)%1+1)%1,th=(u-0.5)*2*Math.PI,hf=THREE.MathUtils.degToRad(fov*cam.aspect/2>60?60:fov*cam.aspect/2),R=1.6;
+  const pt=a=>[sx(s.x-Math.sin(a)*R),sy(s.y-Math.cos(a)*R)];const a=pt(th-hf),b=pt(th+hf);
+  c.setAttribute('d','M'+sx(s.x)+','+sy(s.y)+'L'+a[0]+','+a[1]+'L'+b[0]+','+b[1]+'Z')}
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;
+  document.getElementById('tb').innerHTML=D.rooms.map(r=>'<tr><td>'+esc(r.name)+'</td><td class="n">'+r.b.toFixed(2).replace('.',',')+' × '+r.t.toFixed(2).replace('.',',')+' m</td><td class="n">'+r.flaeche.toFixed(1).replace('.',',')+'</td></tr>').join('')+'<tr><td><b>Summe</b></td><td></td><td class="n"><b>'+D.rooms.reduce((a,r)=>a+r.flaeche,0).toFixed(1).replace('.',',')+'</b></td></tr>';
+  document.getElementById('fl').innerHTML=D.pins.map((p,i)=>'<li data-i="'+i+'"><span class="pin '+p.k+'">'+(i+1)+'</span><span><b>'+esc(p.t)+'</b> · Punkt '+p.s+'<br>'+esc(p.d)+'</span></li>').join('');
+  document.querySelectorAll('#fl li').forEach(li=>li.onclick=()=>{const p=D.pins[+li.dataset.i];lon=p.u*360;lat=-(p.v-0.5)*180;go(p.s);el.scrollIntoView({behavior:'smooth',block:'nearest'})});
+  
+  init();go(2);
+  const t1=document.getElementById('t1'),t2=document.getElementById('t2'),dw=document.getElementById('dhw');
+  t2.onclick=()=>{if(!dw.firstChild)dw.innerHTML='<iframe src="dh.html" title="3D-Dollhouse"></iframe>';dw.hidden=false;el.style.display='none';t2.setAttribute('aria-pressed','true');t1.setAttribute('aria-pressed','false')};
+  t1.onclick=()=>{dw.hidden=true;el.style.display='';t1.setAttribute('aria-pressed','true');t2.setAttribute('aria-pressed','false');size()};});
+}
+</script>
+</body></html>
